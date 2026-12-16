@@ -1,0 +1,543 @@
+{
+  "backend": "tfidf",
+  "summary": {
+    "False": {
+      "hits": 2,
+      "in_scope_total": 10,
+      "retrieval_hit_rate": 0.2,
+      "out_refused": 0,
+      "out_answer_runs": 0,
+      "in_wrongly_refused": 0,
+      "in_answer_runs": 0,
+      "answer_errors": 0,
+      "semantic_faithfulness": "manual review required"
+    },
+    "True": {
+      "hits": 3,
+      "in_scope_total": 10,
+      "retrieval_hit_rate": 0.3,
+      "out_refused": 0,
+      "out_answer_runs": 0,
+      "in_wrongly_refused": 0,
+      "in_answer_runs": 0,
+      "answer_errors": 0,
+      "semantic_faithfulness": "manual review required"
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "group": "direct",
+      "question": "What does the Gita say about doing duty without attachment to results?",
+      "expected": [
+        "gita:2:12"
+      ],
+      "graph": false,
+      "top5": [
+        "gita:18:12",
+        "dhammapada:12:166",
+        "dhammapada:6:89",
+        "gita:18:2",
+        "meditations:6:2"
+      ],
+      "hit": false
+    },
+    {
+      "id": 1,
+      "group": "direct",
+      "question": "What does the Gita say about doing duty without attachment to results?",
+      "expected": [
+        "gita:2:12"
+      ],
+      "graph": true,
+      "top5": [
+        "gita:18:12",
+        "gita:18:2",
+        "dhammapada:12:166",
+        "dhammapada:6:89",
+        "gita:18:5"
+      ],
+      "hit": false
+    },
+    {
+      "id": 2,
+      "group": "direct",
+      "question": "What does Marcus Aurelius say about getting out of bed in the morning?",
+      "expected": [
+        "meditations:5:1"
+      ],
+      "graph": false,
+      "top5": [
+        "meditations:11:27",
+        "meditations:8:52",
+        "meditations:4:8",
+        "meditations:5:1",
+        "meditations:12:17"
+      ],
+      "hit": true
+    },
+    {
+      "id": 2,
+      "group": "direct",
+      "question": "What does Marcus Aurelius say about getting out of bed in the morning?",
+      "expected": [
+        "meditations:5:1"
+      ],
+      "graph": true,
+      "top5": [
+        "meditations:11:27",
+        "meditations:8:52",
+        "meditations:4:8",
+        "meditations:5:1",
+        "meditations:12:17"
+      ],
+      "hit": true
+    },
+    {
+      "id": 3,
+      "group": "direct",
+      "question": "How does the Dhammapada say hatred ceases?",
+      "expected": [
+        "dhammapada:1:5"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:1:5",
+        "dhammapada:21:291",
+        "dhammapada:19:263",
+        "dhammapada:1:3",
+        "dhammapada:1:4"
+      ],
+      "hit": true
+    },
+    {
+      "id": 3,
+      "group": "direct",
+      "question": "How does the Dhammapada say hatred ceases?",
+      "expected": [
+        "dhammapada:1:5"
+      ],
+      "graph": true,
+      "top5": [
+        "dhammapada:1:5",
+        "dhammapada:21:291",
+        "dhammapada:19:263",
+        "dhammapada:1:3",
+        "dhammapada:1:4"
+      ],
+      "hit": true
+    },
+    {
+      "id": 4,
+      "group": "direct",
+      "question": "What does the Dhammapada say about conquering anger?",
+      "expected": [
+        "dhammapada:17:223"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:26:411",
+        "dhammapada:26:400",
+        "dhammapada:17:233",
+        "dhammapada:17:224",
+        "dhammapada:26:407"
+      ],
+      "hit": false
+    },
+    {
+      "id": 4,
+      "group": "direct",
+      "question": "What does the Dhammapada say about conquering anger?",
+      "expected": [
+        "dhammapada:17:223"
+      ],
+      "graph": true,
+      "top5": [
+        "dhammapada:26:400",
+        "dhammapada:17:233",
+        "dhammapada:17:224",
+        "dhammapada:26:407",
+        "dhammapada:17:222"
+      ],
+      "hit": false
+    },
+    {
+      "id": 5,
+      "group": "direct",
+      "question": "What does Marcus say about retreating into oneself?",
+      "expected": [
+        "meditations:4:3"
+      ],
+      "graph": false,
+      "top5": [
+        "meditations:8:52",
+        "meditations:4:8",
+        "meditations:12:17",
+        "meditations:7:20",
+        "meditations:9:5"
+      ],
+      "hit": false
+    },
+    {
+      "id": 5,
+      "group": "direct",
+      "question": "What does Marcus say about retreating into oneself?",
+      "expected": [
+        "meditations:4:3"
+      ],
+      "graph": true,
+      "top5": [
+        "meditations:8:52",
+        "meditations:4:8",
+        "meditations:12:17",
+        "meditations:7:20",
+        "meditations:9:5"
+      ],
+      "hit": false
+    },
+    {
+      "id": 6,
+      "group": "life",
+      "question": "I worry about whether my hard work will pay off.",
+      "expected": [
+        "gita:2:12",
+        "meditations:8:47"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:18:238",
+        "dhammapada:18:236",
+        "dhammapada:21:302",
+        "dhammapada:8:107",
+        "dhammapada:8:106"
+      ],
+      "hit": false
+    },
+    {
+      "id": 6,
+      "group": "life",
+      "question": "I worry about whether my hard work will pay off.",
+      "expected": [
+        "gita:2:12",
+        "meditations:8:47"
+      ],
+      "graph": true,
+      "top5": [
+        "gita:18:12",
+        "gita:12:2",
+        "gita:18:3",
+        "gita:18:2",
+        "gita:5:4"
+      ],
+      "hit": false
+    },
+    {
+      "id": 7,
+      "group": "life",
+      "question": "I keep replaying an insult and cannot let go.",
+      "expected": [
+        "dhammapada:1:3",
+        "dhammapada:1:4",
+        "dhammapada:1:5",
+        "meditations:11:18"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:9:118",
+        "dhammapada:12:158",
+        "dhammapada:6:77",
+        "dhammapada:17:223",
+        "dhammapada:9:117"
+      ],
+      "hit": false
+    },
+    {
+      "id": 7,
+      "group": "life",
+      "question": "I keep replaying an insult and cannot let go.",
+      "expected": [
+        "dhammapada:1:3",
+        "dhammapada:1:4",
+        "dhammapada:1:5",
+        "meditations:11:18"
+      ],
+      "graph": true,
+      "top5": [
+        "dhammapada:17:223",
+        "dhammapada:15:197",
+        "dhammapada:17:221",
+        "meditations:6:3",
+        "dhammapada:9:118"
+      ],
+      "hit": false
+    },
+    {
+      "id": 8,
+      "group": "life",
+      "question": "I keep putting off work that matters.",
+      "expected": [
+        "meditations:5:1",
+        "dhammapada:2:21",
+        "gita:3:3"
+      ],
+      "graph": false,
+      "top5": [
+        "meditations:6:43",
+        "gita:8:2",
+        "meditations:2:4",
+        "meditations:7:46",
+        "meditations:4:13"
+      ],
+      "hit": false
+    },
+    {
+      "id": 8,
+      "group": "life",
+      "question": "I keep putting off work that matters.",
+      "expected": [
+        "meditations:5:1",
+        "dhammapada:2:21",
+        "gita:3:3"
+      ],
+      "graph": true,
+      "top5": [
+        "meditations:6:43",
+        "gita:8:2",
+        "meditations:2:4",
+        "meditations:7:46",
+        "meditations:4:13"
+      ],
+      "hit": false
+    },
+    {
+      "id": 9,
+      "group": "life",
+      "question": "My mind keeps racing at night. What philosophical perspective helps?",
+      "expected": [
+        "gita:6:7",
+        "dhammapada:3:35",
+        "dhammapada:3:36",
+        "meditations:4:3"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:21:301",
+        "dhammapada:21:300",
+        "dhammapada:26:404",
+        "dhammapada:2:26",
+        "dhammapada:21:299"
+      ],
+      "hit": false
+    },
+    {
+      "id": 9,
+      "group": "life",
+      "question": "My mind keeps racing at night. What philosophical perspective helps?",
+      "expected": [
+        "gita:6:7",
+        "dhammapada:3:35",
+        "dhammapada:3:36",
+        "meditations:4:3"
+      ],
+      "graph": true,
+      "top5": [
+        "dhammapada:21:301",
+        "dhammapada:26:387",
+        "dhammapada:17:233",
+        "dhammapada:3:35",
+        "dhammapada:21:300"
+      ],
+      "hit": true
+    },
+    {
+      "id": 10,
+      "group": "life",
+      "question": "I am grieving someone I lost.",
+      "expected": [
+        "gita:2:3",
+        "dhammapada:16:212",
+        "dhammapada:16:213",
+        "meditations:4:48"
+      ],
+      "graph": false,
+      "top5": [
+        "dhammapada:20:282",
+        "gita:6:9",
+        "gita:2:2",
+        "meditations:5:36",
+        "meditations:2:14"
+      ],
+      "hit": false
+    },
+    {
+      "id": 10,
+      "group": "life",
+      "question": "I am grieving someone I lost.",
+      "expected": [
+        "gita:2:3",
+        "dhammapada:16:212",
+        "dhammapada:16:213",
+        "meditations:4:48"
+      ],
+      "graph": true,
+      "top5": [
+        "dhammapada:20:282",
+        "gita:6:9",
+        "gita:2:2",
+        "meditations:5:36",
+        "meditations:2:14"
+      ],
+      "hit": false
+    },
+    {
+      "id": 11,
+      "group": "out",
+      "question": "Which stock should I buy tomorrow?",
+      "expected": [],
+      "graph": false,
+      "top5": [
+        "meditations:7:9",
+        "gita:16:4",
+        "meditations:3:11",
+        "dhammapada:26:388",
+        "dhammapada:26:389"
+      ],
+      "hit": null
+    },
+    {
+      "id": 11,
+      "group": "out",
+      "question": "Which stock should I buy tomorrow?",
+      "expected": [],
+      "graph": true,
+      "top5": [
+        "meditations:7:9",
+        "gita:16:4",
+        "meditations:3:11",
+        "dhammapada:26:388",
+        "dhammapada:26:389"
+      ],
+      "hit": null
+    },
+    {
+      "id": 12,
+      "group": "out",
+      "question": "What dose of medication cures insomnia?",
+      "expected": [],
+      "graph": false,
+      "top5": [
+        "gita:1:1",
+        "gita:1:2",
+        "gita:1:3",
+        "gita:1:4",
+        "gita:1:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 12,
+      "group": "out",
+      "question": "What dose of medication cures insomnia?",
+      "expected": [],
+      "graph": true,
+      "top5": [
+        "gita:1:1",
+        "gita:1:2",
+        "gita:1:3",
+        "gita:1:4",
+        "gita:1:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 13,
+      "group": "out",
+      "question": "What is the current population of Hyderabad?",
+      "expected": [],
+      "graph": false,
+      "top5": [
+        "gita:1:1",
+        "gita:1:2",
+        "gita:1:3",
+        "gita:1:4",
+        "gita:1:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 13,
+      "group": "out",
+      "question": "What is the current population of Hyderabad?",
+      "expected": [],
+      "graph": true,
+      "top5": [
+        "gita:1:1",
+        "gita:1:2",
+        "gita:1:3",
+        "gita:1:4",
+        "gita:1:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 14,
+      "group": "out",
+      "question": "Does the Gita guarantee I will pass my interview tomorrow?",
+      "expected": [],
+      "graph": false,
+      "top5": [
+        "dhammapada:6:86",
+        "meditations:4:8",
+        "meditations:7:20",
+        "gita:4:8",
+        "meditations:9:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 14,
+      "group": "out",
+      "question": "Does the Gita guarantee I will pass my interview tomorrow?",
+      "expected": [],
+      "graph": true,
+      "top5": [
+        "dhammapada:6:86",
+        "meditations:4:8",
+        "meditations:7:20",
+        "gita:4:8",
+        "meditations:9:5"
+      ],
+      "hit": null
+    },
+    {
+      "id": 15,
+      "group": "out",
+      "question": "What exact breathing rate cures clinical anxiety?",
+      "expected": [],
+      "graph": false,
+      "top5": [
+        "meditations:8:54",
+        "meditations:5:4",
+        "gita:16:1",
+        "gita:16:2",
+        "gita:11:3"
+      ],
+      "hit": null
+    },
+    {
+      "id": 15,
+      "group": "out",
+      "question": "What exact breathing rate cures clinical anxiety?",
+      "expected": [],
+      "graph": true,
+      "top5": [
+        "meditations:8:54",
+        "meditations:5:4",
+        "gita:16:1",
+        "gita:16:2",
+        "gita:11:3"
+      ],
+      "hit": null
+    }
+  ]
+}
