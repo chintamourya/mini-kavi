@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from kavi import BOOKS, Kavi, load
+from cloud import GenerationResponseError
 
 app=FastAPI(title='Ask Kavi')
 UI_FILE=Path(__file__).parent/'static'/'index.html'
@@ -75,6 +76,10 @@ async def ask_stream(body:Question):
                 emit('done',{**result,'elapsed_ms':round((perf_counter()-started)*1000)})
             except InterruptedError:
                 pass
+            except GenerationResponseError:
+                logging.exception('Ask Kavi draft validation failed')
+                if not stopped.is_set():
+                    emit('error',{'message':'I could not verify this draft against the source passages. Please try again; the unchecked draft has been removed.'})
             except Exception:
                 logging.exception('Ask Kavi streaming request failed')
                 if not stopped.is_set():

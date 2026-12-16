@@ -54,3 +54,56 @@ class SemanticRoutingTests(unittest.TestCase):
             self.assertEqual(engine.retrieve.call_args.args[0],route['query'])
             self.assertIn('angry at work',router.call_args.args[1][0]['content'])
             self.assertEqual(generate.call_args.args[1]['question'],'Could you explain that differently?')
+
+class EmotionalSupportFlowTests(unittest.TestCase):
+    def _engine(self):
+        import test_kavi
+        fixtures=test_kavi.Tests()
+        passages,source,target=fixtures._retrieval_fixture()
+        engine=kavi.Kavi(passages,'tfidf')
+        engine.retrieve=Mock(return_value=[source,target])
+        return engine,fixtures._valid_answer_payload(source,target)
+
+    def test_reported_conversation_preserves_concern_for_followup(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(kavi,'ROOT',Path(tmp)):
+            engine,draft=self._engine()
+            routes=[
+                {'action':'reply','reply':'I am here to listen.','query':''},
+                {'action':'reply','reply':'What would you like to explore?','query':''},
+                {'action':'retrieve','reply':'','query':'philosophical perspective on feeling low and anxious'},
+                {'action':'retrieve','reply':'','query':'philosophical reflection on feeling low and anxious'},
+            ]
+            with patch('cloud.route_question',side_effect=routes), patch('cloud.generate',return_value=draft) as generation, patch('cloud.verify_claims',return_value=[{'index':i,'supported':True,'rationale':'Supported by the quotation.'} for i in range(2)]):
+                for question in ('hello kavi','how u doing','good as well',"i'm feeling low and anxious these days",'help me come out of this'):
+                    result=engine.ask(question,semantic_route=True,conversation_id='reported-flow')
+                    self.assertFalse(result['abstained'])
+                self.assertEqual(len(result['citations']),2)
+                payload=generation.call_args.args[1]
+                self.assertIn('anxious',payload['resolved_question'])
+                self.assertTrue(any('feeling low' in turn['content'] for turn in payload['conversation']))
+
+    def test_repair_receives_rejected_draft_and_specific_verifier_feedback(self):
+        import copy
+        with tempfile.TemporaryDirectory() as tmp, patch.object(kavi,'ROOT',Path(tmp)):
+            engine,draft=self._engine();payloads=[]
+            def generate(prompt,payload,**kwargs):
+                payloads.append(copy.deepcopy(payload));return draft
+            checks=[{'index':0,'supported':False,'rationale':'Do not promise a change in the user emotional state.'},{'index':1,'supported':True,'rationale':'Direct source description.'}]
+            route={'action':'retrieve','reply':'','query':'a philosophical reflection on worry'}
+            with patch('cloud.route_question',return_value=route),patch('cloud.generate',side_effect=generate),patch('cloud.verify_claims',side_effect=[checks,[{**check,'supported':True} for check in checks]]):
+                result=engine.ask('A philosophical perspective on worry?',semantic_route=True)
+            self.assertFalse(result['abstained'])
+            self.assertEqual(payloads[1]['previous_draft'],draft)
+            self.assertIn('emotional state',payloads[1]['validation_feedback'][0]['reason'])
+
+    def test_exhausted_validation_is_a_generation_error_not_corpus_abstention(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(kavi,'ROOT',Path(tmp)):
+            engine,draft=self._engine()
+            route={'action':'retrieve','reply':'','query':'a philosophical reflection on worry'}
+            checks=[{'index':i,'supported':False,'rationale':'Unsupported claim.'} for i in range(2)]
+            with patch('cloud.route_question',return_value=route),patch('cloud.generate',return_value=draft),patch('cloud.verify_claims',return_value=checks):
+                with self.assertRaisesRegex(cloud.GenerationResponseError,'could not be verified'):
+                    engine.ask('A philosophical perspective on worry?',semantic_route=True,conversation_id='failed-draft')
+            history=engine._conversation_history('failed-draft')
+            self.assertEqual(history[0]['content'],'A philosophical perspective on worry?')
+            self.assertEqual(history[1]['content'],'No verified answer was delivered to this message.')

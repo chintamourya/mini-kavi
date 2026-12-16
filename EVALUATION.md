@@ -8,6 +8,8 @@ The A/B configurations differ only in graph participation: A calls retrieval and
 
 After this ablation, final review aligned the generation instruction with its existing validator: the evaluated prompt requested exactly three 28–42-word claims, while the submitted prompt accepts 2–4 claims/80–150 words and recommends three 28–42-word claims. Both A/B arms used the same evaluated prompt, and the final prompt passed a separate live CLI smoke test; the full answer ablation was not rerun after this wording alignment. Retrieval rankings are unaffected by this prompt change, but answer/citation/abstention metrics above are explicitly from the evaluated prompt version.
 
+The subsequent chat reliability revision (`grounded-2to4-claims-context-repair-v3`) adds the resolved user question, explicit ordinary-emotional-support boundaries, strict source-bound response schemas, and draft-specific repair feedback; web verification failures are reported as errors rather than evidence abstentions. The figures in this report remain from the original ablation and must not be interpreted as measurements of this revision.
+
 ## Frozen questions and source-verified gold
 
 Representative evidence is quoted from the original edition and checked as a continuous source span. The rationale records why the location is relevant, not a claim that the traditions are interchangeable.

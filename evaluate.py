@@ -14,7 +14,7 @@ from kavi import BOOKS, Kavi, load, parse
 
 ROOT = Path(__file__).parent
 TOP_K = 5
-GENERATION_PROMPT_VERSION = 'grounded-2to4-claims-aim3-v2'
+GENERATION_PROMPT_VERSION = 'grounded-2to4-claims-context-repair-v3'
 
 # These are the original 15 questions and passage labels. Gold evidence below
 # freezes the source rationale before any retrieval run is performed.

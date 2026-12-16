@@ -42,6 +42,20 @@ class StreamingTests(unittest.TestCase):
         self.assertGreater(len(drafts),1)
         self.assertEqual(fake.responses.stream.call_args.kwargs['reasoning'],{'effort':'low'})
 
+    def test_grounded_generation_requests_strict_source_bound_schema(self):
+        raw='{"status":"answer","question":"","claims":[]}'
+        create=Mock(return_value=SimpleNamespace(status='completed',output_text=raw))
+        fake=SimpleNamespace(responses=SimpleNamespace(create=create))
+        payload={'passages':[{'id':'gita:1:1','text':'Canonical text'}],'response_mode':'grounded_answer'}
+        with patch('cloud.client',return_value=fake):
+            cloud.generate('Instructions',payload)
+        output_format=create.call_args.kwargs['text']['format']
+        self.assertEqual(output_format['type'],'json_schema')
+        self.assertTrue(output_format['strict'])
+        schema=output_format['schema']
+        self.assertEqual(set(schema['properties']['status']['enum']),{'answer','abstain'})
+        self.assertEqual(schema['properties']['claims']['items']['properties']['id']['enum'],['gita:1:1'])
+
     def test_azure_greeting_never_initializes_cloud(self):
         passage=kavi.Passage('gita:1:1','Bhagavad Gita',1,'1','A source passage.')
         with tempfile.TemporaryDirectory() as tmp, patch.object(kavi,'ROOT',Path(tmp)), patch('kavi.graph_build',return_value=kavi.nx.DiGraph()):
@@ -128,6 +142,19 @@ class StreamingTests(unittest.TestCase):
         self.assertIn('event: error',frames)
         self.assertNotIn('private provider details',frames)
         self.assertNotIn('event: done',frames)
+
+    def test_stream_validation_failure_explains_discarded_draft(self):
+        fake=Mock()
+        fake.ask.side_effect=cloud.GenerationResponseError('Private internal validation details')
+        async def consume():
+            response=await app.ask_stream(app.Question(question='A neutral question'))
+            return ''.join(await asyncio.wait_for(_collect(response),timeout=3))
+        with patch.object(app,'engine',return_value=fake),patch('app.logging.exception'):
+            frames=asyncio.run(consume())
+        self.assertIn('event: error',frames)
+        self.assertIn('could not verify this draft',frames)
+        self.assertNotIn('Private internal',frames)
+        self.assertNotIn('enough support',frames)
 
     def test_source_route_returns_canonical_text_and_edition(self):
         source=kavi.Passage('gita:1:1','Bhagavad Gita',1,'1','Canonical text')
