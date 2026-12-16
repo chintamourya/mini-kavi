@@ -2,6 +2,8 @@
 
 Mini Ask Kavi answers philosophical questions from three English public-domain editions. It combines Azure OpenAI embeddings, Pinecone, a small curated NetworkX graph, and Azure Responses generation. Canonical source passages remain local and are the only source used to construct quotations and citation metadata. Retrieval can fall back to local TF-IDF; TF-IDF is lexical retrieval, not dense semantic search.
 
+SMALL DEMO VIDEO RAW : https://youtu.be/sN3xuHThdhM
+
 ## Editions and sources
 
 The raw downloads in [`data/raw/`](data/raw/) are preserved unchanged.
