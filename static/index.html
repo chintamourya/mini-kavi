@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
+  <meta name="theme-color" content="#faf6f0">
   <title>Ask Kavi — wisdom for the question you're carrying</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f3eb;
-      --card: #fffefa;
-      --ink: #252b25;
-      --muted: #72766d;
-      --line: #e6e1d6;
-      --green: #355b49;
-      --green-dark: #284638;
-      --sage: #e8eee6;
-      --gold: #a87530;
+      --paper: #faf6f0;
+      --card: #fdfbf7;
+      --ink: #2b241c;
+      --muted: #6b6052;
+      --line: #ebe5db;
+      --accent: #72321d;
+      --accent-dark: #592615;
+      --accent-wash: #f1eae0;
+      --gold: #91642f;
       --gold-wash: #f7efdf;
       --red: #943f36;
-      --shadow: 0 16px 48px rgb(46 51 41 / 7%);
+      --shadow: 0 16px 48px rgb(48 37 26 / 7%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -32,7 +32,7 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 50% -20%, rgb(221 229 214 / 74%), transparent 58%),
+        radial-gradient(ellipse at 50% -20%, rgb(238 222 205 / 66%), transparent 58%),
         var(--paper);
     }
 
@@ -51,10 +51,10 @@
       width: 38px;
       height: 38px;
       place-items: center;
-      border: 1px solid #d5d9cd;
+      border: 1px solid #e8ded1;
       border-radius: 50%;
-      color: var(--green);
-      background: #edf0e7;
+      color: var(--accent);
+      background: #f3ece2;
       font-family: Georgia, serif;
       font-size: 21px;
     }
@@ -62,7 +62,7 @@
     .collection { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
     .intro { max-width: 650px; margin: 0 auto 34px; text-align: center; }
-    .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     h1 {
       margin: 15px 0 12px;
       font-family: Georgia, "Times New Roman", serif;
@@ -80,7 +80,7 @@
       background: var(--card);
       box-shadow: var(--shadow);
     }
-    .field-label { display: block; margin: 2px 0 10px 2px; color: #565c53; font-size: 13px; font-weight: 650; }
+    .field-label { display: block; margin: 2px 0 10px 2px; color: #55483b; font-size: 13px; font-weight: 650; }
     textarea {
       display: block;
       width: 100%;
@@ -90,20 +90,20 @@
       border: 1px solid var(--line);
       border-radius: 11px;
       color: var(--ink);
-      background: #fff;
+      background: #fffdfa;
       font-size: 16px;
       line-height: 1.55;
     }
-    textarea::placeholder { color: #a4a59e; }
+    textarea::placeholder { color: #a59a8d; }
     .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; }
-    .graph-option { display: inline-flex; align-items: center; gap: 10px; color: #5e635a; cursor: pointer; font-size: 13px; }
+    .graph-option { display: inline-flex; align-items: center; gap: 10px; color: #65584b; cursor: pointer; font-size: 13px; }
     .graph-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
     .switch-track {
       position: relative;
       width: 36px;
       height: 21px;
       border-radius: 99px;
-      background: #c8cbc2;
+      background: #c9c0b5;
       transition: background .18s ease;
     }
     .switch-track::after {
@@ -117,7 +117,7 @@
       content: "";
       transition: transform .18s ease;
     }
-    .graph-option input:checked + .switch-track { background: var(--green); }
+    .graph-option input:checked + .switch-track { background: var(--accent); }
     .graph-option input:checked + .switch-track::after { transform: translateX(15px); }
     .submit {
       display: inline-flex;
@@ -129,28 +129,28 @@
       border: 0;
       border-radius: 9px;
       color: white;
-      background: var(--green);
+      background: var(--accent);
       cursor: pointer;
       font-size: 14px;
       font-weight: 650;
       transition: background .15s ease, transform .15s ease;
     }
-    .submit:hover:not(:disabled) { transform: translateY(-1px); background: var(--green-dark); }
+    .submit:hover:not(:disabled) { transform: translateY(-1px); background: var(--accent-dark); }
     .submit:disabled { cursor: wait; opacity: .76; }
     .submit svg { width: 16px; height: 16px; }
 
     .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 19px 0 0; }
     .example {
       padding: 8px 12px;
-      border: 1px solid #dfded5;
+      border: 1px solid #e6ddd1;
       border-radius: 99px;
-      color: #565c53;
-      background: rgb(255 254 250 / 65%);
+      color: #55483b;
+      background: rgb(253 251 247 / 78%);
       cursor: pointer;
       font-size: 12px;
       transition: border-color .15s ease, color .15s ease, background .15s ease;
     }
-    .example:hover { border-color: #9bab98; color: var(--green); background: white; }
+    .example:hover { border-color: #c7a28a; color: var(--accent); background: #fffdfa; }
 
     .notice { margin: 18px 0 0; padding: 13px 15px; border-radius: 10px; font-size: 14px; line-height: 1.55; }
     .notice.error { border: 1px solid #ebc8c2; color: #73352f; background: #fff4f1; }
@@ -161,8 +161,8 @@
       width: 13px;
       height: 13px;
       margin-right: 9px;
-      border: 2px solid #cbd4c8;
-      border-top-color: var(--green);
+      border: 2px solid #e4d8ca;
+      border-top-color: var(--accent);
       border-radius: 50%;
       vertical-align: -2px;
       animation: spin .75s linear infinite;
@@ -186,13 +186,13 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: var(--green);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    .grounded-label::before { width: 7px; height: 7px; border-radius: 50%; background: #739276; content: ""; }
+    .grounded-label::before { width: 7px; height: 7px; border-radius: 50%; background: #a26b43; content: ""; }
     .answer-card { padding: 23px 25px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .answer-card.abstained { border-color: #e8d8b8; background: #fffcf5; }
     .answer-card p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 19px; line-height: 1.72; }
@@ -208,18 +208,18 @@
       background: var(--card);
     }
     .citation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px; }
-    .book-name { color: var(--green); font-size: 13px; font-weight: 700; }
+    .book-name { color: var(--accent); font-size: 13px; font-weight: 700; }
     .location { color: var(--muted); font-size: 12px; }
-    .citation blockquote { margin: 0; color: #3e443c; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.65; }
+    .citation blockquote { margin: 0; color: #44372c; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.65; }
     .citation .claim { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .related-list { display: flex; flex-wrap: wrap; gap: 9px; }
-    .related-item { padding: 9px 12px; border: 1px solid #dce4d9; border-radius: 9px; background: var(--sage); }
-    .related-idea { display: block; color: #344b3b; font-size: 13px; font-weight: 650; text-transform: capitalize; }
-    .related-book { display: block; margin-top: 3px; color: #697369; font-size: 11px; }
+    .related-item { padding: 9px 12px; border: 1px solid #e7d8c8; border-radius: 9px; background: var(--accent-wash); }
+    .related-idea { display: block; color: #5b3324; font-size: 13px; font-weight: 650; text-transform: capitalize; }
+    .related-book { display: block; margin-top: 3px; color: #786a5c; font-size: 11px; }
     .empty-related { margin: 0; color: var(--muted); font-size: 13px; }
 
     footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; line-height: 1.7; }
-    footer strong { color: #565c53; font-weight: 650; }
+    footer strong { color: #55483b; font-weight: 650; }
 
     @media (max-width: 560px) {
       .page { width: min(100% - 24px, 860px); padding-top: 22px; }
