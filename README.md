@@ -18,13 +18,14 @@ For hosted answers and dense retrieval, put **newly issued** Azure OpenAI and Pi
 ```bash
 python index_books.py                 # local preview; no cloud requests
 python index_books.py --upload        # embed and upsert to Pinecone
+uvicorn app:app --reload              # open http://127.0.0.1:8000/
 python kavi.py "I feel anxious about my career"
 python kavi.py --no-graph "I feel anxious about my career"
 python evaluate.py --backend azure --answers
 python -m unittest -v
 ```
 
-Optional API: `uvicorn app:app --port 8000`. Open http://localhost:8000/docs and POST `/ask` with `{"question":"How can I deal with anger?","graph":true}`.
+The browser UI is served at http://127.0.0.1:8000/. The API docs are at http://127.0.0.1:8000/docs; POST `/ask` with `{"question":"How can I deal with anger?","graph":true}`.
 
 Without cloud credentials, verify local retrieval and run the retrieval ablation:
 
