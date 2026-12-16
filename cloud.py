@@ -5,6 +5,25 @@ import numpy as np
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).with_name('.env'))
 
+BOOK_METADATA={
+    'Bhagavad Gita': {'book_key':'gita','translator':'Edwin Arnold','gutenberg_id':2388,'location_type':'editorial passage'},
+    'Meditations': {'book_key':'meditations','translator':'George Long','gutenberg_id':6920,'location_type':'section'},
+    'Dhammapada': {'book_key':'dhammapada','translator':'F. Max Müller','gutenberg_id':2017,'location_type':'verse'},
+}
+
+def passage_metadata(p):
+    source=BOOK_METADATA[p.book]
+    return {
+        'chunk_id':p.id,
+        'book':p.book,
+        'book_key':source['book_key'],
+        'translator':source['translator'],
+        'gutenberg_id':source['gutenberg_id'],
+        'chapter':p.chapter,
+        'section':p.section,
+        'location_type':source['location_type'],
+    }
+
 def client():
     from openai import OpenAI
     return OpenAI(base_url=os.environ['AZURE_OPENAI_BASE_URL'],api_key=os.environ['AZURE_OPENAI_API_KEY'],timeout=120,max_retries=2)
@@ -36,7 +55,7 @@ class Cloud:
         stats=self.index.describe_index_stats(); ns=stats.namespaces.get(self.namespace)
         if ns and ns.vector_count==len(passages): return
         for i in range(0,len(passages),64):
-            batch=passages[i:i+64]; vectors=self.embed([p.text for p in batch]); self.index.upsert(namespace=self.namespace,vectors=[{'id':p.id,'values':v,'metadata':{'book':p.book,'chapter':p.chapter,'section':p.section}} for p,v in zip(batch,vectors)])
+            batch=passages[i:i+64]; vectors=self.embed([p.text for p in batch]); self.index.upsert(namespace=self.namespace,vectors=[{'id':p.id,'values':v,'metadata':passage_metadata(p)} for p,v in zip(batch,vectors)])
         for _ in range(60):
             ns=self.index.describe_index_stats().namespaces.get(self.namespace)
             if ns and ns.vector_count==len(passages): return
